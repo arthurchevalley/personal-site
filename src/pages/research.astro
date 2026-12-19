@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 const publications = (await getCollection('publications')).sort((a,b) => b.data.year - a.data.year);
-const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
 ---
 <BaseLayout title="Research — Arthur Chevalley" description="Research interests and publications by Arthur Chevalley.">
   <Header />
