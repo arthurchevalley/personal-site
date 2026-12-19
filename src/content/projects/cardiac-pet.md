@@ -9,7 +9,7 @@ cover: "/images/pipeline.png"
 tags: ["Cardiac PET", "Automated scan processing"]
 links:
   - label: "Research overview"
-    url: "https://arthurchevalley.github.io/personal-site/"
+    url: "https://arthurchevalley.github.io/personal-site/research/"
 ---
 
 ## Overview
@@ -21,3 +21,6 @@ This research explores how myocardial nuclear imaging can be automatized to extr
 - Major adverse cardiac events prediction from transmural perfusion
 - Graph representations of the myocardium and spatially structured features.
 - Interpretable regional and node-wise analysis.
+
+## Under Development
+As it is my current research, you can explore the related objectives and publications [in the research page](https://arthurchevalley.github.io/personal-site/research/). Stay tuned for updates !
