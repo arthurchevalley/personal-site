@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="About — Arthur Chevalley" description="About Arthur Chevalley, researcher and robotic engineer.">
+  <Header />
+  <main class="page-main section-shell">
+    <div class="page-intro"><p class="eyebrow">ABOUT / 01</p><h1>A <em>curious</em> mind<br />in the pursuit of <em>learning new things.</em></h1><p class="page-lede">{site.shortBio}</p></div>
+    <div class="about-layout">
+    
+      <div class="about-visual"><img src="/public/images/me.png" alt="Portrait of Arthur Chevalley" /></div>
+      <div class="about-copy">
+        <p class="eyebrow">A SHORT INTRODUCTION</p>
+        <h2>From systems that move to systems that <em>learn.</em></h2>
+        <p>I trained in microengineering and robotics, and became increasingly interested in how machine learning can extract useful structure from complex data. My current research brings together geometric deep learning, medical imaging and quantitative cardiac PET.</p>
+        <div class="about-facts"><div><span>01</span><b>Research</b><p>Geometric Learning & Cardiac Imaging</p></div><div><span>02</span><b>Engineering</b><p>Robotics, software & understanding</p></div><div><span>03</span><b>Outside work</b><p>Climbing, Contemporary Art & Travels</p></div><div><span>04</span><b>What's next?</b><p>Learning new things and surprises!</p></div></div>
+      </div>
+    </div>
+    <section class="subsection"><p class="eyebrow">EDUCATION</p><div class="timeline">{site.education.map((item) => <div class="timeline-row"><span>{item.period}</span><div><h3>{item.degree}</h3><p>{item.institution}</p></div></div>)}</div></section>
+    <section class="subsection"><p class="eyebrow">INTERESTS</p><div class="tag-row large">{site.interests.map((item) => <span>{item}</span>)}</div></section>
+  </main>
+  <Footer />
+</BaseLayout>

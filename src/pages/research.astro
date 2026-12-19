@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+const publications = (await getCollection('publications')).sort((a,b) => b.data.year - a.data.year);
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Research — Arthur Chevalley" description="Research interests and publications by Arthur Chevalley.">
+  <Header />
+  <main class="page-main section-shell">
+    <div class="page-intro"><p class="eyebrow">RESEARCH / 03</p><h1>Understanding structure.<br /><em>Learning from geometry.</em></h1><p class="page-lede">My current research sits at the intersection of geometric deep learning, nuclear medicine and quantitative cardiac imaging.</p></div>
+    <section class="research-topic-grid">
+      <article><span>OBJ. 01</span><h2>Geometric deep learning</h2><p>Learning on graphs, manifolds and structured representations, with attention to the geometry underlying the data.</p></article>
+      <article><span>OBJ. 02</span><h2>Cardiac PET imaging</h2><p>Quantitative analysis of myocardial perfusion and left-ventricular function using dynamic Rubidium-82 PET.</p></article>
+      <article><span>OBJ. 03</span><h2>Normative modelling</h2><p>Modelling healthy variation, spatial dependencies and interpretable deviations at regional and node level.</p></article>
+      <article><span>OBJ. 04</span><h2>Clinical Interactions</h2><p>Developping deep learning methods for clinician needs.</p></article>
+    </section>
+    <section class="subsection" id="publications"><p class="eyebrow">RELATED PUBLICATIONS & PRESENTATIONS</p>
+      <div class="publication-list full">
+        {publications.map((pub) => <article class="publication-row publication-static"><span class="pub-index">{pub.data.year}</span><div><h3>{pub.data.title}</h3><p>{pub.data.authors}</p><span class="pub-venue mobile-venue">{pub.data.venue}</span></div><span class="pub-venue">{pub.data.venue}</span><div class="pub-links">{pub.data.links.map((link) => <a href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div></article>)}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

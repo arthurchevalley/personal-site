@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects — Arthur Chevalley" description="Research and engineering projects by Arthur Chevalley.">
+  <Header />
+  <main class="page-main section-shell">
+    <div class="page-intro"><p class="eyebrow">SELECTED WORK / 02</p><h1>Ideas turned into<br /><em>experiments.</em></h1><p class="page-lede">A selection of research directions, technical projects and explorations. Each project is a living document — updated as the work evolves.</p></div>
+    <div class="project-grid project-grid-all">{projects.map((project, i) => <ProjectCard project={project} index={`0${i+1}`} />)}</div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,135 @@
+---
+// Procedural triangulated head mesh. No external assets or JS dependencies.
+const W = 700;
+const H = 760;
+const rows = 42;
+const cols = 38;
+// Start below the crown to leave a clean, open cup-like rim.
+const topCut = 0.13;
+const points = [];
+let seed = 82421;
+const rand = () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+};
+
+for (let r = 0; r <= rows; r++) {
+  const t = topCut + (r / rows) * (1 - topCut);
+  // Rounded cranium, broad temples/cheeks and a tapered chin.
+  const profile = Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(t, 0.91))), 0.58);
+  const width = 238 * profile * (1.08 - 0.25 * t);
+  const y = 42 + t * 670;
+  const row = [];
+  for (let c = 0; c <= cols; c++) {
+    const u = c / cols;
+    const angle = (u - 0.5) * Math.PI * 1.78;
+    const depth = Math.cos(angle);
+    const x = 350 + Math.sin(angle) * width + (t - 0.5) * 12 + (rand() - 0.5) * 5;
+    const yy = y + (rand() - 0.5) * 5 + Math.abs(Math.sin(angle)) * (t > 0.72 ? (t - 0.72) * 28 : 0);
+    row.push({ x, y: yy, depth, front: depth > 0.05 });
+  }
+  points.push(row);
+}
+
+const segments = [];
+for (let r = 0; r < rows; r++) {
+  for (let c = 0; c < cols; c++) {
+    const a = points[r][c];
+    const b = points[r][c + 1];
+    const d = points[r + 1][c];
+    const e = points[r + 1][c + 1];
+    // Alternate diagonals to avoid a rigid lattice.
+    const tris = (r + c) % 2 === 0 ? [[a, b], [b, e], [e, a], [a, d], [d, e]] : [[a, b], [b, d], [d, a], [b, e], [e, d]];
+    for (const [p, q] of tris) {
+      if (p.front || q.front) {
+        const depth = Math.max(0, (p.depth + q.depth) / 2);
+        segments.push({ d: `M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`, opacity: (0.12 + depth * 0.42 + rand() * 0.18).toFixed(2) });
+      }
+    }
+  }
+}
+
+// A sparse set of longer cross-links gives the surface its irregular scientific-scan character.
+for (let i = 0; i < 330; i++) {
+  const r = Math.floor(rand() * rows);
+  const c = Math.floor(rand() * (cols - 3));
+  const span = 2 + Math.floor(rand() * 7);
+  const p = points[r][c];
+  const q = points[Math.min(rows, r + 1 + Math.floor(rand() * 5))][Math.min(cols, c + span)];
+  if (p.front || q.front) segments.push({ d: `M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`, opacity: (0.12 + rand() * 0.34).toFixed(2) });
+}
+
+const nodes = [];
+for (let i = 0; i < 430; i++) {
+  const r = Math.floor(rand() * (rows + 1));
+  const c = Math.floor(rand() * (cols + 1));
+  const p = points[r][c];
+  if (p.front) nodes.push({ x: p.x, y: p.y, radius: 0.7 + rand() * 1.5, opacity: 0.18 + p.depth * 0.5 });
+}
+---
+<div class="hero-art" role="img" aria-label="A tilted triangulated wireframe form with a flat, open top, representing geometric learning and scientific modelling">
+  <svg class="head-mesh" viewBox={`0 0 ${W} ${H}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="mesh-halo">
+        <stop offset="0" stop-color="#d5d7d8" stop-opacity=".34" />
+        <stop offset=".72" stop-color="#e7e8e8" stop-opacity=".10" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0" />
+      </radialGradient>
+      <filter id="mesh-blur"><feGaussianBlur stdDeviation="18" /></filter>
+    </defs>
+    <ellipse cx="350" cy="370" rx="265" ry="320" fill="url(#mesh-halo)" filter="url(#mesh-blur)" />
+    <g fill="none" stroke="#34383b" stroke-linecap="round" stroke-width=".9">
+      {segments.map((segment) => <path d={segment.d} opacity={segment.opacity} />)}
+    </g>
+    <g fill="#25292c">
+      {nodes.map((node) => <circle cx={node.x} cy={node.y} r={node.radius} opacity={node.opacity} />)}
+    </g>
+  </svg>
+  <div class="art-caption"><span>FIG. 01</span><span>GEOMETRY / STRUCTURE / LEARNING</span></div>
+</div>
+
+<style>
+  .hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 510px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .head-mesh {
+    display: block;
+    width: min(82%, 485px);
+    height: auto;
+    overflow: visible;
+    transform: perspective(1100px) scaleX(-1) rotateZ(35deg) rotateX(0deg) rotateY(0deg);
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    filter: contrast(1.08);
+  }
+  .art-caption {
+    position: absolute;
+    right: 2%;
+    bottom: 4%;
+    left: 2%;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #777b7e;
+    font: 600 9px/1.4 var(--font-mono, monospace);
+    letter-spacing: .12em;
+  }
+  .art-coordinate {
+    position: absolute;
+    color: #929699;
+    font: 10px/1 var(--font-mono, monospace);
+    letter-spacing: .08em;
+  }
+  .coord-a { top: 13%; left: 5%; }
+  .coord-b { top: 24%; right: 4%; }
+  @media (max-width: 700px) {
+    .hero-art { min-height: 390px; }
+    .head-mesh { width: min(82%, 355px); }
+    .art-caption { font-size: 8px; }
+  }
+</style>

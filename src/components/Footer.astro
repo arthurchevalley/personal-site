@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+---
+<footer class="site-footer" id="contact">
+  <div class="footer-top">
+    <div>
+      <p class="eyebrow">HAVE A QUESTION OR AN IDEA?</p>
+      <h2>Reach <em>out !</em></h2>
+    </div>
+    <a class="footer-email" href={`mailto:${site.email}`}>{site.email} <span>↗</span></a>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2026</span> {site.name}</span>
+    <div class="footer-social">
+      <a href={site.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href={site.links.scholar} target="_blank" rel="noreferrer">Scholar ↗</a>
+    </div>
+    <span>Designed with curiosity in Switzerland.</span>
+  </div>
+</footer>
