@@ -8,8 +8,8 @@ export const site = {
   shortBio: 'My current work focuses on geometric representations and learning methods for quantitative cardiac imaging.',
   links: {
     github: 'https://github.com/arthurchevalley',
-    linkedin: 'https://www.linkedin.com/',
-    scholar: 'https://scholar.google.com/',
+    linkedin: 'https://ch.linkedin.com/in/arthur-chevalley',
+    scholar: 'https://scholar.google.com/citations?user=DS7LE_IAAAAJ&hl=fr&oi=ao',
     website: 'https://arthurchevalley.github.io/personal-site/',
   },
   // Update these details to keep the About and CV sections current.
